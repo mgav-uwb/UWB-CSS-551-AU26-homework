@@ -1,0 +1,118 @@
+{
+ "inputs": {
+  "tiny": {
+   "w1": [
+    1,
+    -1
+   ],
+   "b1": [
+    0.5,
+    0.5
+   ],
+   "w2": [
+    0.8,
+    -0.6
+   ],
+   "b2": 0.1,
+   "x": 0.4,
+   "y": 0.3,
+   "lr": 0.1
+  },
+  "fit": {
+   "steps": 400,
+   "lr": 0.05
+  },
+  "lr": {
+   "steps": 40,
+   "rates": [
+    0.002,
+    0.05,
+    0.4
+   ],
+   "blowup": 10
+  },
+  "dct": {
+   "n": 20,
+   "keep": [
+    5,
+    8
+   ]
+  }
+ },
+ "checks": [
+  {
+   "id": "fwd",
+   "label": "forward on the tiny net at x = 0.4: hidden a and output f",
+   "points": 10,
+   "tol": 0.0001,
+   "expected": [
+    [
+     0.716297870199,
+     0.099667994625
+    ],
+    0.613237499384
+   ]
+  },
+  {
+   "id": "after",
+   "label": "after one sgdStep (lr 0.1) with the given gradients: the new output f",
+   "points": 10,
+   "tol": 0.0001,
+   "expected": 0.481419141667
+  },
+  {
+   "id": "fit",
+   "label": "train the 12-unit net on the 12 wave samples, 400 steps at lr 0.05: history length, first loss, last loss",
+   "points": 20,
+   "tol": 0.00001,
+   "expected": [
+    401,
+    1.72620139792,
+    0.0083552986821
+   ]
+  },
+  {
+   "id": "lr",
+   "label": "the same net trained 40 steps at lr 0.002, 0.05 and 0.4: the last loss at the first two rates, and at 0.4 the first step whose loss exceeds 10 times the starting loss (-1 if none)",
+   "points": 10,
+   "tol": 0.0001,
+   "expected": [
+    0.654349504963,
+    0.0912049675983,
+    2
+   ]
+  },
+  {
+   "id": "dc",
+   "label": "dct2 of the digit: the first three coefficients C[0][0], C[0][1], C[1][0]",
+   "points": 10,
+   "tol": 0.0001,
+   "expected": [
+    6.8570588226,
+    -1.34555089862,
+    -0.042906424459
+   ]
+  },
+  {
+   "id": "psnr5",
+   "label": "psnr of the 5 × 5 low-frequency rebuild against the digit",
+   "points": 15,
+   "tol": 0.001,
+   "expected": 10.3045322785
+  },
+  {
+   "id": "psnr8",
+   "label": "psnr of the 8 × 8 low-frequency rebuild against the digit",
+   "points": 15,
+   "tol": 0.001,
+   "expected": 16.5246062454
+  }
+ ],
+ "hand": [
+  {
+   "id": "report",
+   "label": "learning-rate report: which rate was too slow, which diverged, and why (3 to 5 sentences)",
+   "points": 10
+  }
+ ]
+}
