@@ -1,11 +1,11 @@
 ---
 title: "CSS 551 Homework Starter"
-version: "1.6"
+version: "1.7"
 status: final
 created_by: "Marcel Gavriliu"
 created_at: "2026-10-08T21:00"
 last_modified_by: "Claude"
-last_modified_at: "2026-11-24T21:00"
+last_modified_at: "2026-12-07T21:00"
 contributors:
   - "Marcel Gavriliu"
   - "Claude"
@@ -28,6 +28,7 @@ The files for the CSS 551 (Advanced 3D Computer Graphics, UW Bothell, Autumn 202
 | 5 | Meshes, texture placement, and a lit shader | Tue Nov 10 | Wed Nov 18 | `lib/skeletons/hw05.js` | `homework/hw05/` |
 | 6 | A Whitted ray tracer and the Cornell box | Tue Nov 17 | Wed Nov 25 | `lib/skeletons/hw06.js` | `homework/hw06/` |
 | 7 | A gradient step, a fit, and a digit's DCT | Tue Nov 24 | Wed Dec 2 | `lib/skeletons/hw07.js` | `homework/hw07/` |
+| 8 | Diffusion and learned scenes | Thu Dec 3 | Fri Dec 11 (no late token) | `lib/skeletons/hw08.js` | `homework/hw08/` |
 
 A new homework is added here the day it goes out: `git pull`, or download the ZIP again.
 
@@ -59,6 +60,7 @@ This repository is regenerated from the course site; do not open pull requests a
 
 | Version | Date | Author | Summary |
 | ------- | ---- | ------ | ------- |
+| 1.7 | 2026-12-07T21:00 | Claude | HW08 released |
 | 1.6 | 2026-11-24T21:00 | Claude | HW07 released |
 | 1.5 | 2026-11-17T21:00 | Claude | HW06 released |
 | 1.4 | 2026-11-10T21:00 | Claude | HW05 released |
